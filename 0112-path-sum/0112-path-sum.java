@@ -1,49 +1,33 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 class Solution {
-    public boolean hasPathSum(TreeNode root, int targetSum) {
-        if (root == null)
-            return false;
+    public static boolean PathSum(TreeNode root, int targetSum, int currSum) {
 
-        // Create 2 stacks for the path and the sums
-        Stack<TreeNode> path = new Stack<>();
-        Stack<Integer> sumPath = new Stack<>();
+        // Check leaf node
+        if (root.left == null && root.right == null) {
+            return currSum == targetSum;
+        }
 
-        path.push(root);
-        sumPath.push(root.val);
-
-        while (!path.isEmpty()) {
-            TreeNode temp = path.pop();
-            int tempVal = sumPath.pop();
-
-            // If a child node and we find the sum total, return true
-            if (temp.left == null && temp.right == null && tempVal == targetSum)
+        // Check left subtree
+        if (root.left != null) {
+            if (PathSum(root.left, targetSum, currSum + root.left.val)) {
                 return true;
-
-            if (temp.right != null) {
-                path.push(temp.right);
-                sumPath.push(temp.right.val + tempVal);
             }
+        }
 
-            if (temp.left != null) {
-                path.push(temp.left);
-                sumPath.push(temp.left.val + tempVal);
+        // Check right subtree
+        if (root.right != null) {
+            if (PathSum(root.right, targetSum, currSum + root.right.val)) {
+                return true;
             }
         }
 
         return false;
+    }
+
+    public boolean hasPathSum(TreeNode root, int targetSum) {
+        if (root == null) {
+            return false;
+        }
+
+        return PathSum(root, targetSum, root.val);
     }
 }
