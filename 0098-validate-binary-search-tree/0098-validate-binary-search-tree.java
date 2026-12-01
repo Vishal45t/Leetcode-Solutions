@@ -14,34 +14,28 @@
  * }
  */
 class Solution {
-    public boolean isValidBST(TreeNode root) {
-    List<Integer> inOrderList = new LinkedList<>();
+    public static void validate(TreeNode root, List<Integer> ans){
+        if(root == null){
+            return;
+        }
 
-    // Populate the list
-    helper(root, inOrderList);
-
-    boolean isBST = true;
-    int prev = inOrderList.get(0);
-
-    for (int i = 1; i < inOrderList.size(); i++) {
-
-        // Check if new element is smaller than previous element
-        // or if the element is duplicate
-        if (inOrderList.get(i) <= prev)
-            isBST = false;
-
-        prev = inOrderList.get(i);
+        validate(root.left, ans);
+        ans.add(root.val);
+        validate(root.right, ans);
     }
+    public boolean isValidBST(TreeNode root) {
+        List<Integer> ans = new ArrayList<>();
 
-    return isBST;
-}
+        validate(root, ans);
 
-void helper(TreeNode treeNode, List<Integer> inOrderList) {
-    if (treeNode == null)
-        return;
-
-    helper(treeNode.left, inOrderList);
-    inOrderList.add(treeNode.val);
-    helper(treeNode.right, inOrderList);
-}
+        int small = ans.get(0);
+        for(int i = 1; i < ans.size(); i++){
+            if(ans.get(i) > small){
+                small = ans.get(i);
+            }else{
+                return false;
+            }
+        }
+        return true;
+    }
 }
