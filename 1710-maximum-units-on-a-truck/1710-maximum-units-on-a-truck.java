@@ -4,15 +4,15 @@ class Solution {
         int units = 0;
 
         for(int i = 0; i < boxTypes.length; i++){
-            if(boxTypes[i][0] <= truckSize){
-                units += boxTypes[i][0]*boxTypes[i][1];
+            if(boxTypes[i][0] < truckSize){
                 truckSize -= boxTypes[i][0];
-            }else if(truckSize >= 1){
-                units += truckSize*boxTypes[i][1];
-                return units;
-
+                units += boxTypes[i][1]*boxTypes[i][0];
+            }else{
+                units += boxTypes[i][1]*truckSize;
+                truckSize = 0;
+                break;
             }
         }
         return units;
     }
-}
+} 
