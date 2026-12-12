@@ -14,28 +14,27 @@
  * }
  */
 class Solution {
-    public static void validate(TreeNode root, List<Integer> ans){
+    public static void validate(TreeNode root, List<Integer> ls){
         if(root == null){
             return;
         }
 
-        validate(root.left, ans);
-        ans.add(root.val);
-        validate(root.right, ans);
+        validate(root.left, ls);
+        ls.add(root.val);
+        validate(root.right, ls);
     }
     public boolean isValidBST(TreeNode root) {
-        List<Integer> ans = new ArrayList<>();
+        List<Integer> ls = new ArrayList<>();
+        int prev = Integer.MIN_VALUE;
 
-        validate(root, ans);
+        validate(root, ls);
 
-        int small = ans.get(0);
-        for(int i = 1; i < ans.size(); i++){
-            if(ans.get(i) > small){
-                small = ans.get(i);
-            }else{
+        for(int i = 1; i < ls.size(); i++){
+            if(ls.get(i) <= ls.get(i-1)){
                 return false;
             }
         }
+
         return true;
     }
 }
