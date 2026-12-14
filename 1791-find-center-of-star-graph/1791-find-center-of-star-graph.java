@@ -3,31 +3,31 @@ class Solution {
         Map<Integer, List<Integer>> mp = new HashMap<>();
 
         for(int[] ar : edges){
-            int n1 = ar[0];
-            int n2 = ar[1];
+            int src = ar[0];
+            int dest = ar[1];
 
-            if(mp.containsKey(n1)){
-                mp.get(n1).add(n2);
+            if(mp.containsKey(src)){
+                mp.get(src).add(dest);
             }else{
-                mp.put(n1, new ArrayList<>());
-                mp.get(n1).add(n2);
+                mp.put(src, new ArrayList<>());
+                mp.get(src).add(dest);
             }
 
-            if(mp.containsKey(n2)){
-                mp.get(n2).add(n1);
+            if(mp.containsKey(dest)){
+                mp.get(dest).add(src);
             }else{
-                mp.put(n2, new ArrayList<>());
-                mp.get(n2).add(n1);
+                mp.put(dest, new ArrayList<>());
+                mp.get(dest).add(src);
             }
         }
+
+        int nodes = mp.size();
+
         Set<Integer> st = mp.keySet();
-        int k = mp.size();
 
-        for(int x : st){
-            int n = mp.get(x).size();
-
-            if(n == k-1){
-                return x;
+        for(int k : st){
+            if(mp.get(k).size() == nodes-1){
+                return k;
             }
         }
         return -1;
