@@ -1,24 +1,29 @@
 class Solution {
-    public static void check(List<List<Integer>> rooms, int source, boolean[] vis, Stack<Integer> pq) {
-        pq.add(source);
-        while (!pq.empty()) {
-            int ele = pq.pop();
-            if (vis[ele]) {
-                continue;
-            }
-            vis[ele] = true;
-            for (int i = 0; i < rooms.get(ele).size(); i++) {
-                pq.push(rooms.get(ele).get(i));
+    public boolean canVisitAllRooms(List<List<Integer>> rooms) {
+        boolean[] visited = new boolean[rooms.size()];
+        Stack<Integer> st = new Stack<>();
+        visited[0] = true;
+
+        for(int i = 0; i < rooms.get(0).size(); i++){
+            st.push(rooms.get(0).get(i));
+            visited[rooms.get(0).get(i)] = true;
+        }
+
+        while(!st.empty()){
+            int idx = st.pop();
+
+            for(int i = 0; i < rooms.get(idx).size(); i++){
+                if(visited[rooms.get(idx).get(i)] == true){
+                    continue;
+                }else{
+                    st.push(rooms.get(idx).get(i));
+                    visited[rooms.get(idx).get(i)] = true;
+                }
             }
         }
-    }
 
-    public boolean canVisitAllRooms(List<List<Integer>> rooms) {
-        boolean[] vis = new boolean[rooms.size()];
-        Stack<Integer> pq = new Stack<>();
-        check(rooms, 0, vis, pq);
-        for (boolean val : vis) {
-            if (val == false) {
+        for(int i = 0; i < visited.length; i++){
+            if(visited[i] == false){
                 return false;
             }
         }
